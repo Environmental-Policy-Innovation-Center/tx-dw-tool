@@ -25,7 +25,7 @@ library(shinycssloaders)
 library(purrr)
 library(shinyBS)
 library(rlang)
-library(reactablefmtr)
+# library(reactablefmtr) <- deprecated, and we don't even need it :) 
 library(googlesheets4)
 library(reactable.extras)
 library(tippy)
@@ -474,7 +474,9 @@ server <- function(input, output, session) {
   ################
   output$Map <- renderLeaflet({
     leaflet(options = leafletOptions(minZoom = 6))%>%
-      addProviderTiles(providers$CartoDB.Positron, group = "Streets")%>%
+      addProviderTiles(providers$Esri.WorldGrayCanvas, group = "Streets") %>%
+      # carto now requires an API key - swapping to ESRI world gray canvas
+      # addProviderTiles(providers$CartoDB.Positron, group = "Streets")%>%
       addProviderTiles(providers$Esri.WorldImagery, group = "Topographic")%>%
       addMapPane("base_polygons", zIndex = 200)%>%
       addPolygons(data = tx_counties, fillColor = "grey", fillOpacity = .2, 
